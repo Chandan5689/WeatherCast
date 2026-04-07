@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+button,
+input {
+	font: inherit;
+}
+
+body {
+	min-width: 320px;
+	min-height: 100vh;
+	margin: 0;
+	background: #f8fbff;
+}
+
+#root {
+	min-height: 100vh;
+}
+
+.scrollbar-hidden {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+	display: none;
+}
+
+::selection {
+	background: rgba(103, 232, 249, 0.35);
+	color: #fff;
+}

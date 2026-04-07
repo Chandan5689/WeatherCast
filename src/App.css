@@ -1,0 +1,110 @@
+.bg-aurora,
+.bg-sheen {
+	pointer-events: none;
+	position: absolute;
+}
+
+.bg-aurora {
+	width: min(40vw, 520px);
+	height: min(40vw, 520px);
+	border-radius: 9999px;
+	filter: blur(58px);
+	opacity: 0.55;
+	animation-name: auroraFloat;
+	animation-timing-function: ease-in-out;
+	animation-iteration-count: infinite;
+}
+
+.bg-aurora-1 {
+	top: -9rem;
+	left: -6rem;
+	animation-duration: 18s;
+}
+
+.bg-aurora-2 {
+	right: -7rem;
+	top: 10rem;
+	animation-duration: 24s;
+	animation-delay: -4s;
+}
+
+.bg-aurora-3 {
+	bottom: -10rem;
+	left: 28%;
+	animation-duration: 21s;
+	animation-delay: -8s;
+}
+
+.bg-aurora-dark {
+	background: radial-gradient(circle, rgba(56, 189, 248, 0.3) 0%, rgba(99, 102, 241, 0.16) 42%, rgba(15, 23, 42, 0) 70%);
+}
+
+.bg-aurora-light {
+	background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(59, 130, 246, 0.14) 40%, rgba(255, 255, 255, 0) 72%);
+}
+
+.bg-sheen {
+	inset: -25% -35% auto;
+	height: 58%;
+	transform: rotate(-7deg);
+	animation: sheenDrift 15s ease-in-out infinite;
+}
+
+.bg-sheen-dark {
+	background: linear-gradient(90deg, rgba(15, 23, 42, 0), rgba(59, 130, 246, 0.11), rgba(15, 23, 42, 0));
+}
+
+.bg-sheen-light {
+	background: linear-gradient(90deg, rgba(248, 250, 252, 0), rgba(56, 189, 248, 0.12), rgba(248, 250, 252, 0));
+}
+
+@keyframes auroraFloat {
+	0% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+
+	50% {
+		transform: translate3d(18px, -24px, 0) scale(1.07);
+	}
+
+	100% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
+}
+
+@keyframes sheenDrift {
+	0% {
+		transform: translateX(-3%) rotate(-7deg);
+		opacity: 0.35;
+	}
+
+	50% {
+		transform: translateX(4%) rotate(-7deg);
+		opacity: 0.55;
+	}
+
+	100% {
+		transform: translateX(-3%) rotate(-7deg);
+		opacity: 0.35;
+	}
+}
+
+@media (max-width: 640px) {
+	.bg-aurora {
+		width: min(60vw, 360px);
+		height: min(60vw, 360px);
+		filter: blur(44px);
+		opacity: 0.45;
+	}
+
+	.bg-sheen {
+		height: 48%;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.bg-aurora,
+	.bg-sheen {
+		animation: none;
+	}
+}
